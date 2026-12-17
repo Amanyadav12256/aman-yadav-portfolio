@@ -254,7 +254,7 @@ export const contact = {
   availability: "Open to new opportunities",
   headline: "Let's work together.",
   text: "Working on something around data, databases or full-stack apps? Send me an email, I'm happy to talk.",
-  email: "yadavravinsh01@gmail.com",
+  email: "ravisnshyadav510@gmail.com",
   /** Hidden until you decide to show it: set showPhone to true and fill phone. */
   showPhone: false,
   phone: "",
