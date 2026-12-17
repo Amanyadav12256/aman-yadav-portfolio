@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aman Yadav: portfolio
 
-## Getting Started
+A single-page portfolio (Next.js 16, Tailwind CSS 4) with a scroll-scrubbed portrait:
+96 WebP frames painted on one canvas, picked by scroll position. No animation libraries.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Change the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All text, links, stats, skills, projects and credentials live in `src/data/site.ts`.
+Components only read from it. Search that file for `TODO` to find what is still missing.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Resume: put the file at `public/docs/resume.pdf`, then set `profile.resumeUrl` to `"/docs/resume.pdf"`.
+- Project screenshots: put 1600x1000 WebP files in `public/projects/` and set `image` on the project.
+- Certificates: put PDFs in `public/docs/` and set `pdfUrl` / `verifyUrl` on the credential.
 
-## Learn More
+## Replace the portrait frames
 
-To learn more about Next.js, take a look at the following resources:
+The frames in `public/video-frames/` are placeholders (labelled "PLACEHOLDER FRAME nnn").
+To use a real video (4 to 6 s, 16:9, camera on a tripod):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run frames -- path/to/portrait.mp4
+# transparent background (e.g. exported from a background remover as WebM):
+npm run frames -- path/to/portrait.webm --alpha
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This writes 96 desktop frames (1920x1080) and 96 phone frames (960x540, `mobile/`).
+Phones use the small set because 96 decoded full-HD frames need about 800 MB of memory.
 
-## Deploy on Vercel
+Each section lands on a fixed frame: Home 0, About 19, Skills 38, Projects 57, Experience 76, Contact 95.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub and import the repo in Vercel (defaults are fine). The site URL for
+metadata, `sitemap.xml` and `robots.txt` is taken from Vercel automatically; set
+`NEXT_PUBLIC_SITE_URL` if you use a custom domain.
+
+## Where things are
+
+| File | What it does |
+| --- | --- |
+| `src/components/ScrollPortrait.tsx` | Canvas, frame loading, scroll → frame logic |
+| `src/lib/progress.ts` | Shares the smoothed scroll progress without re-rendering React |
+| `src/components/Header.tsx` | Floating pill nav, active link, progress line, mobile menu |
+| `src/components/sections/*` | The six sections |
+| `src/app/globals.css` | Colour tokens, `.glass`, `.chip`, buttons, portrait edge mask |
+| `scripts/make-frames.mjs` | Video → frames |
