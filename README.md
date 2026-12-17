@@ -23,8 +23,16 @@ Components only read from it. Search that file for `TODO` to find what is still 
 
 ## Replace the portrait frames
 
-The frames in `public/video-frames/` are placeholders (labelled "PLACEHOLDER FRAME nnn").
-To use a real video (4 to 6 s, 16:9, camera on a tripod):
+The frames in `public/video-frames/` are made from one still image (`../assets/portrait.jpg`):
+the picture sits in a soft-edged window and the camera pushes in toward the face as you scroll.
+To rebuild them from a still image (needs Python with Pillow):
+
+```bash
+python scripts/still-to-frames.py ../assets/portrait.jpg
+# --focus 0.51,0.41 sets the point to push in toward (fractions of the image width, height)
+```
+
+To use a real video instead (4 to 6 s, 16:9, camera on a tripod):
 
 ```bash
 npm run frames -- path/to/portrait.mp4
