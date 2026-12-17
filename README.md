@@ -47,9 +47,12 @@ Each section lands on a fixed frame: Home 0, About 19, Skills 38, Projects 57, E
 
 ## Deploy
 
-Push to GitHub and import the repo in Vercel (defaults are fine). The site URL for
-metadata, `sitemap.xml` and `robots.txt` is taken from Vercel automatically; set
-`NEXT_PUBLIC_SITE_URL` if you use a custom domain.
+Live at https://aman-yadav-dev.vercel.app (Vercel project `aman-yadav-portfolio`).
+Every push to `main` deploys automatically.
+
+The site URL used for link previews, `sitemap.xml` and `robots.txt` is set in
+`src/lib/site-url.ts`. If you move to a custom domain, change `PRODUCTION_URL` there
+(or set `NEXT_PUBLIC_SITE_URL` in Vercel).
 
 ## Where things are
 
