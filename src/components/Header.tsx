@@ -110,7 +110,7 @@ export default function Header() {
         </div>
 
         {open && (
-          <div id="mobile-menu" className="glass absolute inset-x-0 top-[calc(100%+8px)] p-2 md:hidden">
+          <div id="mobile-menu" className="glass absolute inset-x-0 top-[calc(100%+8px)] bg-bg/95 p-2 md:hidden">
             <nav aria-label="Mobile">
               <ul className="flex flex-col">
                 {sections.map((s, i) => (

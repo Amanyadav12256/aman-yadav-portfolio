@@ -18,7 +18,7 @@ export default function About() {
           </p>
         ))}
 
-        <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 border-y border-line py-6 sm:grid-cols-4">
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-line py-6">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col-reverse gap-1">
               <dt className="text-xs leading-snug text-muted">{s.label}</dt>

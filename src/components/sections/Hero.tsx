@@ -6,7 +6,8 @@ import SectionLink from "../SectionLink";
 export default function Hero() {
   return (
     <Section id="hero">
-      <Reveal>
+      {/* Text shadow keeps the hero readable where it overlaps the portrait on small phones. */}
+      <Reveal className="[text-shadow:0_2px_16px_rgb(4_11_30/0.85)]">
         <p className="text-lg font-medium text-accent-2">{profile.greeting}</p>
         <h1
           id="hero-title"
@@ -20,7 +21,8 @@ export default function Hero() {
         <p className="mt-6 font-display text-2xl leading-tight font-semibold text-balance sm:text-3xl">
           {profile.headline.text} <span className="text-accent-2">{profile.headline.highlight}</span>
         </p>
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{profile.heroText}</p>
+        {/* Hidden on phones to keep the hero short; About repeats this. */}
+        <p className="mt-4 hidden max-w-xl text-base leading-relaxed text-muted sm:block sm:text-lg">{profile.heroText}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <SectionLink to="projects" className="btn btn-primary">
             View Projects
