@@ -15,7 +15,7 @@ export default function Credentials() {
                 {c.date && <p className="shrink-0 font-mono text-xs text-muted">{c.date}</p>}
               </div>
               <h3 className="mt-3 font-display text-xl leading-snug font-semibold tracking-tight">{c.title}</h3>
-              <p className="mt-1 text-sm text-muted">{c.issuer}</p>
+              {c.issuer && <p className="mt-1 text-sm text-muted">{c.issuer}</p>}
               {c.description && <p className="mt-3 text-sm leading-relaxed text-ink/85">{c.description}</p>}
               {c.items && (
                 <ul className="mt-4 flex flex-wrap gap-2">

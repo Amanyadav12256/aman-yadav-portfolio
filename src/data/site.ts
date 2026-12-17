@@ -194,7 +194,7 @@ export type Credential = {
   label: string;
   date: string;
   title: string;
-  issuer: string;
+  issuer?: string;
   description?: string;
   /** Short items shown as chips (used for the certifications card). */
   items?: readonly string[];
@@ -238,8 +238,7 @@ export const credentials: readonly Credential[] = [
   {
     label: "Certifications",
     date: "",
-    title: "Certifications",
-    issuer: "TODO: add issuers, dates and PDFs",
+    title: "Courses & certifications",
     items: [
       "Java",
       "Analyzing and Visualizing Data with Microsoft Excel",
