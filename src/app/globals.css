@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
-/* Design tokens (dark navy + blue). Usable as Tailwind colours: bg-bg, text-muted, border-line ... */
+/* Design tokens (near-black + one blue). Usable as Tailwind colours: bg-bg, text-muted, border-line ... */
 @theme {
-  --color-bg: #040b1e;
-  --color-bg-2: #0a1636;
-  --color-ink: #e8f0ff;
-  --color-muted: #9db2d8;
+  --color-bg: #08090b;
+  --color-bg-2: #111317;
+  --color-ink: #f1f3f6;
+  --color-muted: #a0a7b4;
   --color-accent: #3b82f6;
   --color-accent-2: #60a5fa;
   --color-accent-strong: #2563eb; /* white text on this passes 4.5:1 */
-  --color-accent-deep: #1d4ed8;
-  --color-line: rgb(147 197 253 / 0.28);
+  --color-line: rgb(255 255 255 / 0.1);
 }
 
 /* Fonts come from next/font variables set on <html> in layout.tsx. */
@@ -25,8 +24,6 @@
 }
 
 html {
-  /* Smoothing is done in JS (ScrollPortrait), not by the browser. */
-  scroll-behavior: auto;
   background: var(--color-bg);
 }
 
@@ -46,56 +43,29 @@ body {
   outline-offset: 3px;
 }
 
-/* Fixed page background: navy gradient + blue glows (a fixed layer works on iOS, unlike background-attachment). */
-.page-bg {
-  background:
-    radial-gradient(60% 60% at 66% 55%, rgb(37 99 235 / 0.32), transparent 70%),
-    radial-gradient(40% 40% at 10% 0%, rgb(59 130 246 / 0.16), transparent 70%),
-    linear-gradient(180deg, var(--color-bg), var(--color-bg-2));
-}
-
 @layer components {
-  .glass {
-    border-radius: 24px;
-    padding: clamp(20px, 3vw, 32px);
-    background:
-      linear-gradient(135deg, rgb(37 99 235 / 0.22), rgb(30 64 175 / 0.12) 55%, rgb(15 23 42 / 0.1)),
-      rgb(6 14 38 / 0.55);
+  .card {
+    border-radius: 20px;
+    padding: clamp(20px, 2.4vw, 28px);
+    background: var(--color-bg-2);
     border: 1px solid var(--color-line);
-    backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
-    box-shadow:
-      0 16px 40px rgb(2 8 30 / 0.55),
-      inset 0 1px 0 rgb(255 255 255 / 0.08);
   }
 
   .chip {
     display: inline-flex;
     align-items: center;
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 0.875rem;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.8125rem;
     line-height: 1.3;
     color: var(--color-ink);
-    background: rgb(59 130 246 / 0.12);
+    background: rgb(255 255 255 / 0.05);
     border: 1px solid var(--color-line);
   }
-
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-accent-2);
-  }
-  .eyebrow::before {
-    content: "";
-    width: 28px;
-    height: 1px;
-    background: currentColor;
+  .chip-core {
+    color: #bfdbfe;
+    background: rgb(59 130 246 / 0.16);
+    border-color: rgb(96 165 250 / 0.4);
   }
 
   .btn {
@@ -111,50 +81,111 @@ body {
     white-space: nowrap;
     transition:
       background-color 0.2s,
-      border-color 0.2s,
-      box-shadow 0.25s,
-      transform 0.2s;
+      border-color 0.2s;
   }
   .btn-primary {
     color: #fff;
-    background: linear-gradient(135deg, var(--color-accent-strong), var(--color-accent-deep));
-    box-shadow: 0 6px 20px rgb(29 78 216 / 0.35);
+    background: var(--color-accent-strong);
   }
   .btn-primary:hover {
-    box-shadow: 0 0 30px rgb(59 130 246 / 0.45);
+    background: #1d4ed8;
+  }
+  .btn-light {
+    color: var(--color-bg);
+    background: var(--color-ink);
+  }
+  .btn-light:hover {
+    background: #fff;
   }
   .btn-secondary {
     color: var(--color-ink);
-    background: rgb(4 11 30 / 0.35);
-    border: 1px solid var(--color-line);
+    border: 1px solid rgb(255 255 255 / 0.2);
   }
   .btn-secondary:hover {
-    background: rgb(59 130 246 / 0.12);
-    border-color: rgb(147 197 253 / 0.5);
+    background: rgb(255 255 255 / 0.06);
+    border-color: rgb(255 255 255 / 0.35);
   }
 }
 
-/* Portrait: fade the hard edge of the 16:9 frame into the page. */
-.portrait-stage {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%);
+/*
+ * Hero. .hero-track is taller than the screen and .hero-pin sticks inside it; HeroStage
+ * reads how far the pin has travelled. Phones: copy first, then the pinned stage.
+ * Desktop: the copy sticks beside the stage.
+ */
+.hero {
+  --hero-top: 88px;
+  padding-top: 112px;
 }
-@media (min-width: 1024px) {
-  .portrait-stage {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 15%, #000 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 15%, #000 100%);
+.hero-stage {
+  height: min(68svh, 440px);
+}
+.hero-track {
+  position: relative;
+  height: 170svh;
+  margin-top: 32px;
+}
+.hero-pin {
+  position: sticky;
+  top: var(--hero-top);
+}
+/* Fade scattered particles out before the canvas edge, and keep them behind the copy. */
+.hero-canvas {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 110px calc(100% - 110px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 110px calc(100% - 110px), transparent);
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+.hero-panel {
+  opacity: 0;
+  visibility: hidden;
+}
+/* A faint light behind the figure, so the dark jacket separates from the page. */
+.hero-portrait {
+  opacity: 0;
+  background: radial-gradient(50% 42% at 52% 42%, rgb(37 99 235 / 0.2), transparent);
+}
+@media (min-width: 1024px) and (min-height: 600px) {
+  .hero {
+    padding-top: var(--hero-top);
+  }
+  .hero-grid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+  .hero-copy {
+    position: sticky;
+    top: var(--hero-top);
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--hero-top));
+    padding-bottom: 24px;
+  }
+  .hero-stage {
+    height: min(calc(100svh - 130px), 600px);
+  }
+  .hero-pin {
+    display: flex;
+    align-items: center;
+    height: calc(100svh - var(--hero-top));
+  }
+  .hero-track {
+    height: 220svh;
+    margin-top: 0;
   }
 }
 
 /* Reveal-on-scroll (set by components/Reveal.tsx only for elements that start off-screen). */
 .reveal {
   transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .reveal[data-hidden="true"] {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(20px);
 }
 
 .status-dot {
@@ -171,6 +202,17 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-panel {
+    opacity: 1;
+    visibility: visible;
+  }
+  .hero-canvas,
+  .hero-portrait {
+    display: none;
+  }
+  .hero-track {
+    height: auto;
+  }
   .reveal {
     transition: none;
   }

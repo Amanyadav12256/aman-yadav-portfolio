@@ -5,22 +5,35 @@ import Section, { SectionHeading } from "../Section";
 export default function Credentials() {
   return (
     <Section id="credentials">
-      <SectionHeading id="credentials" eyebrow="Experience" title="Track record & credentials" intro={credentialsIntro} />
-      <div className="flex flex-col gap-4">
+      <SectionHeading id="credentials" title="Track record & credentials" intro={credentialsIntro} />
+      <div className="grid gap-4 lg:grid-cols-2">
         {credentials.map((c, i) => (
-          <Reveal key={`${c.title}-${c.date}`} className="glass" delay={Math.min(i, 3) * 60}>
+          <Reveal key={`${c.title}-${c.date}`} className={`card ${i === 0 ? "lg:col-span-2" : ""}`}>
             <article>
-              <div className="flex items-center justify-between gap-4">
-                <p className="text-xs font-semibold tracking-[0.16em] text-accent-2 uppercase">{c.label}</p>
-                {c.date && <p className="shrink-0 font-mono text-xs text-muted">{c.date}</p>}
+              <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                <h3 className="font-display text-xl leading-snug font-semibold tracking-tight">{c.title}</h3>
+                {c.date && <p className="chip shrink-0 text-muted">{c.date}</p>}
               </div>
-              <h3 className="mt-3 font-display text-xl leading-snug font-semibold tracking-tight">{c.title}</h3>
-              {c.issuer && <p className="mt-1 text-sm text-muted">{c.issuer}</p>}
-              {c.description && <p className="mt-3 text-sm leading-relaxed text-ink/85">{c.description}</p>}
+              {c.issuer && (
+                <p className="mt-1 text-sm">
+                  <span className="text-accent-2">{c.issuer}</span>
+                  <span className="text-muted"> · {c.label}</span>
+                </p>
+              )}
+              {c.points && (
+                <ul className={`mt-4 grid gap-x-10 gap-y-2.5 text-sm leading-relaxed text-muted ${i === 0 ? "lg:grid-cols-2" : ""}`}>
+                  {c.points.map((point) => (
+                    <li key={point} className="flex gap-3">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent-2" aria-hidden="true" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              )}
               {c.items && (
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {c.items.map((item) => (
-                    <li key={item} className="chip text-xs">
+                    <li key={item} className="chip">
                       {item}
                     </li>
                   ))}

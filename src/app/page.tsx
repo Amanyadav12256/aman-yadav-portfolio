@@ -1,5 +1,4 @@
 import Header from "@/components/Header";
-import ScrollPortrait from "@/components/ScrollPortrait";
 import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
 import Credentials from "@/components/sections/Credentials";
@@ -10,9 +9,8 @@ import Skills from "@/components/sections/Skills";
 export default function Home() {
   return (
     <>
-      <ScrollPortrait />
       <Header />
-      <main className="relative z-10">
+      <main>
         <Hero />
         <About />
         <Skills />

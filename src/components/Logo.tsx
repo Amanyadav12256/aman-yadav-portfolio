@@ -9,7 +9,7 @@ export default function Logo({ size = "md" }: { size?: keyof typeof sizes }) {
   return (
     <span
       aria-hidden="true"
-      className={`grid shrink-0 place-items-center bg-linear-to-br from-accent-strong to-accent-deep font-display font-extrabold tracking-tight text-white shadow-[0_4px_14px_rgb(29_78_216/0.45)] ${sizes[size]}`}
+      className={`grid shrink-0 place-items-center bg-accent-strong font-display font-extrabold tracking-tight text-white ${sizes[size]}`}
     >
       {profile.initials}
     </span>

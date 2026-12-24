@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#040b1e",
+  themeColor: "#08090b",
   colorScheme: "dark",
 };
 
@@ -40,26 +40,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}>
       <head>
-        {/* First portrait frame, one per frame set (media queries match ScrollPortrait). */}
-        <link
-          rel="preload"
-          as="image"
-          type="image/webp"
-          href="/video-frames/frame-000.webp"
-          media="(min-width: 768px)"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
-          as="image"
-          type="image/webp"
-          href="/video-frames/mobile/frame-000.webp"
-          media="(max-width: 767px)"
-          fetchPriority="high"
-        />
+        <link rel="preload" as="image" type="image/png" href="/portrait-particles.png" />
+        {/* The hero panel is hidden until scripts reveal it (globals.css); show it without them. */}
+        <noscript>
+          <style>{`.hero-panel{opacity:1!important;visibility:visible!important}.hero-track{height:auto!important}`}</style>
+        </noscript>
       </head>
       <body>
-        <div aria-hidden="true" className="page-bg pointer-events-none fixed inset-0 -z-10" />
         {children}
       </body>
     </html>

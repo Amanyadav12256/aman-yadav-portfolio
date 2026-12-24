@@ -1,7 +1,7 @@
 # Aman Yadav: portfolio
 
-A single-page portfolio (Next.js 16, Tailwind CSS 4) with a scroll-scrubbed portrait:
-96 WebP frames painted on one canvas, picked by scroll position. No animation libraries.
+A single-page portfolio (Next.js 16, Tailwind CSS 4). In the hero, a portrait made of
+particles scatters as you scroll and lands as a table of results. No animation libraries.
 
 ## Run it
 
@@ -21,29 +21,19 @@ Components only read from it. Search that file for `TODO` to find what is still 
 - Project screenshots: put 1600x1000 WebP files in `public/projects/` and set `image` on the project.
 - Certificates: put PDFs in `public/docs/` and set `pdfUrl` / `verifyUrl` on the credential.
 
-## Replace the portrait frames
+## Replace the portrait
 
-The frames in `public/video-frames/` are made from one still image (`../assets/portrait.jpg`):
-the picture sits in a soft-edged window and the camera pushes in toward the face as you scroll.
-To rebuild them from a still image (needs Python with Pillow):
-
-```bash
-python scripts/still-to-frames.py ../assets/portrait.jpg
-# --focus 0.51,0.41 sets the point to push in toward (fractions of the image width, height)
-```
-
-To use a real video instead (4 to 6 s, 16:9, camera on a tripod):
+`public/portrait-cutout.webp` (hero), `public/portrait-particles.png` (its particles) and
+`public/portrait.webp` (About) are made from `public/video-frames/frame-095.webp` (needs Python with Pillow):
 
 ```bash
-npm run frames -- path/to/portrait.mp4
-# transparent background (e.g. exported from a background remover as WebM):
-npm run frames -- path/to/portrait.webm --alpha
+python scripts/portrait-particles.py
 ```
 
-This writes 96 desktop frames (1920x1080) and 96 phone frames (960x540, `mobile/`).
-Phones use the small set because 96 decoded full-HD frames need about 800 MB of memory.
+For a different picture, change `SOURCE`, the crops and the `FIGURE` outline in that script.
 
-Each section lands on a fixed frame: Home 0, About 19, Skills 38, Projects 57, Experience 76, Contact 95.
+The other files in `public/video-frames/`, `scripts/make-frames.mjs` and
+`scripts/still-to-frames.py` belong to the previous scroll-video design and are not used by the site.
 
 ## Deploy
 
@@ -58,9 +48,9 @@ The site URL used for link previews, `sitemap.xml` and `robots.txt` is set in
 
 | File | What it does |
 | --- | --- |
-| `src/components/ScrollPortrait.tsx` | Canvas, frame loading, scroll → frame logic |
-| `src/lib/progress.ts` | Shares the smoothed scroll progress without re-rendering React |
+| `src/components/HeroStage.tsx` | Particle portrait that turns into the results panel |
+| `src/components/ProjectVisual.tsx` | Diagrams on the project cards |
 | `src/components/Header.tsx` | Floating pill nav, active link, progress line, mobile menu |
 | `src/components/sections/*` | The six sections |
-| `src/app/globals.css` | Colour tokens, `.glass`, `.chip`, buttons, portrait edge mask |
-| `scripts/make-frames.mjs` | Video → frames |
+| `src/app/globals.css` | Colour tokens, `.card`, `.chip`, buttons, hero layout |
+| `scripts/portrait-particles.py` | Makes the two portrait images |

@@ -8,7 +8,7 @@ type Props = { children: ReactNode; className?: string; delay?: number };
 /**
  * Fades content in when it scrolls into view. Only hides elements that start
  * off-screen, so nothing flashes on load; does nothing with reduced motion.
- * Put it on the glass card itself (not a wrapper) so backdrop blur keeps working.
+ * Put it on the card itself rather than on a wrapper.
  */
 export default function Reveal({ children, className = "", delay = 0 }: Props) {
   const ref = useRef<HTMLDivElement>(null);

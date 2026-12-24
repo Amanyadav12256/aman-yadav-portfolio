@@ -1,32 +1,45 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { profile, sections } from "@/data/site";
-import { getProgress, subscribeProgress } from "@/lib/progress";
 import { scrollToSection } from "@/lib/scroll";
 import Logo from "./Logo";
 
-// Only the rounded index is a React snapshot, so the header re-renders when the
-// active section changes, not on every animation frame.
-const getActive = () => Math.round(getProgress());
-const getServerActive = () => 0;
-
 export default function Header() {
-  const active = useSyncExternalStore(subscribeProgress, getActive, getServerActive);
+  const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
-  const last = sections.length - 1;
 
-  // Progress line: written straight to the DOM.
+  // Active link and progress line. The line is written straight to the DOM; React
+  // only re-renders when the active section changes.
   useEffect(() => {
-    const update = (p: number) => {
-      if (barRef.current) barRef.current.style.transform = `scaleX(${Math.min(1, Math.max(0, p / last))})`;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, y / max)) : 0})`;
+      let current = 0;
+      sections.forEach((s, i) => {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = i;
+      });
+      setActive(max > 0 && y >= max - 2 ? sections.length - 1 : current);
     };
-    update(getProgress());
-    return subscribeProgress(update);
-  }, [last]);
+    const request = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    request();
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
+    };
+  }, []);
 
   // Mobile menu: close on Escape (focus back to the button) and on outside clicks.
   useEffect(() => {
@@ -55,7 +68,7 @@ export default function Header() {
 
   return (
     <header ref={headerRef} className="fixed inset-x-0 top-3 z-40 px-3 sm:top-4 sm:px-4">
-      <div className="relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border border-line bg-bg/60 px-2 shadow-[0_10px_30px_rgb(2_8_30/0.5)] backdrop-blur-xl">
+      <div className="relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border border-line bg-bg-2/80 px-2 backdrop-blur-xl">
         <a href="#hero" onClick={(e) => go(e, "hero")} className="flex items-center gap-2.5 rounded-full pr-2">
           <Logo />
           <span className="font-display text-[15px] font-semibold tracking-tight md:hidden lg:inline">
@@ -72,7 +85,7 @@ export default function Header() {
                   onClick={(e) => go(e, s.id)}
                   aria-current={active === i ? "true" : undefined}
                   className={`block rounded-full px-3 py-2 text-sm font-medium transition-colors ${
-                    active === i ? "bg-accent-strong text-white" : "text-muted hover:bg-white/5 hover:text-ink"
+                    active === i ? "bg-white/10 text-ink" : "text-muted hover:text-ink"
                   }`}
                 >
                   {s.navLabel}
@@ -83,7 +96,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href="#contact" onClick={(e) => go(e, "contact")} className="btn btn-primary h-11 px-4 text-sm">
+          <a href="#contact" onClick={(e) => go(e, "contact")} className="btn btn-light h-11 px-4 text-sm">
             Let&apos;s Talk
           </a>
           <button
@@ -104,13 +117,13 @@ export default function Header() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-6 bottom-0 h-0.5 overflow-hidden rounded-full bg-white/5">
           <div
             ref={barRef}
-            className="h-full origin-left bg-linear-to-r from-accent-2 to-accent"
+            className="h-full origin-left bg-accent"
             style={{ transform: "scaleX(0)" }}
           />
         </div>
 
         {open && (
-          <div id="mobile-menu" className="glass absolute inset-x-0 top-[calc(100%+8px)] bg-bg/95 p-2 md:hidden">
+          <div id="mobile-menu" className="card absolute inset-x-0 top-[calc(100%+8px)] p-2 md:hidden">
             <nav aria-label="Mobile">
               <ul className="flex flex-col">
                 {sections.map((s, i) => (
@@ -120,11 +133,10 @@ export default function Header() {
                       onClick={(e) => go(e, s.id)}
                       aria-current={active === i ? "true" : undefined}
                       className={`flex min-h-12 items-center justify-between rounded-2xl px-4 text-base font-medium ${
-                        active === i ? "bg-accent-strong text-white" : "text-ink hover:bg-white/5"
+                        active === i ? "bg-white/10 text-ink" : "text-ink hover:bg-white/5"
                       }`}
                     >
                       {s.navLabel}
-                      <span className="font-mono text-xs opacity-70">{String(i + 1).padStart(2, "0")}</span>
                     </a>
                   </li>
                 ))}
