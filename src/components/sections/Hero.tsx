@@ -1,4 +1,4 @@
-import { contact, profile } from "@/data/site";
+import { profile } from "@/data/site";
 import HeroStage from "../HeroStage";
 import SectionLink from "../SectionLink";
 
@@ -7,11 +7,7 @@ export default function Hero() {
     <section id="hero" aria-labelledby="hero-title" className="hero">
       <div className="hero-grid mx-auto grid w-full max-w-6xl gap-x-12 px-4 sm:px-6">
         <div className="hero-copy">
-          <p className="flex items-center gap-2.5 text-sm text-muted">
-            <span className="status-dot size-2 shrink-0 rounded-full bg-green-400" aria-hidden="true" />
-            {contact.availability}
-          </p>
-          <h1 id="hero-title" className="mt-5">
+          <h1 id="hero-title">
             <span className="block text-lg font-medium text-ink">
               {profile.greeting} {profile.name}
             </span>

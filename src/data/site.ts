@@ -258,8 +258,6 @@ export const credentials: readonly Credential[] = [
 ];
 
 export const contact = {
-  /** TODO: confirm the wording you want on the badge. */
-  availability: "Open to new opportunities",
   headline: "Let's work together.",
   text: "Working on something around data, databases or full-stack apps? Send me an email, I'm happy to talk.",
   email: "ravisnshyadav510@gmail.com",

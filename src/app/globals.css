@@ -188,19 +188,6 @@ body {
   transform: translateY(20px);
 }
 
-.status-dot {
-  animation: status-pulse 2.4s ease-out infinite;
-}
-@keyframes status-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 8px rgb(74 222 128 / 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-panel {
     opacity: 1;
@@ -219,9 +206,6 @@ body {
   .reveal[data-hidden="true"] {
     opacity: 1;
     transform: none;
-  }
-  .status-dot {
-    animation: none;
   }
   .btn {
     transition: none;
