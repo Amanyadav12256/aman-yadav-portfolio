@@ -20,7 +20,7 @@ export default function About() {
           ))}
           <div className="mt-7 flex flex-wrap gap-3">
             {profile.resumeUrl && (
-              <a href={profile.resumeUrl} download className="btn btn-primary">
+              <a href={profile.resumeUrl} download="Aman-Kumar-Yadav-Resume.pdf" className="btn btn-primary">
                 Download Resume
               </a>
             )}

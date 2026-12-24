@@ -39,8 +39,8 @@ export const profile = {
   },
   heroText:
     "Software engineer at Techsapphire Solutions. I work on an encrypted database engine in Rust and an ETL platform in TypeScript and Node.js.",
-  /** TODO: put your resume in public/docs/resume.pdf and set this to "/docs/resume.pdf". Buttons stay hidden while empty. */
-  resumeUrl: "",
+  /** The file is public/docs/resume.pdf. Set this to "" to hide the resume buttons. */
+  resumeUrl: "/docs/resume.pdf",
   metaDescription:
     "Software engineer building a post-quantum secure database in Rust and an ETL platform in TypeScript and Node.js. Based in Chandigarh, India.",
 };

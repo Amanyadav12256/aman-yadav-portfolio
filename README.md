@@ -17,7 +17,7 @@ npm run build
 All text, links, stats, skills, projects and credentials live in `src/data/site.ts`.
 Components only read from it. Search that file for `TODO` to find what is still missing.
 
-- Resume: put the file at `public/docs/resume.pdf`, then set `profile.resumeUrl` to `"/docs/resume.pdf"`.
+- Resume: replace `public/docs/resume.pdf`. Set `profile.resumeUrl` to `""` to hide the resume buttons.
 - Project screenshots: put 1600x1000 WebP files in `public/projects/` and set `image` on the project.
 - Certificates: put PDFs in `public/docs/` and set `pdfUrl` / `verifyUrl` on the credential.
 
